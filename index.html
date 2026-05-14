@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF阅读器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <button id="openFileBtn">📂 打开PDF</button>
+                <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            </div>
+            <div class="toolbar-center">
+                <button id="prevBtn">◀</button>
+                <span id="pageInfo">第 0 页 / 共 0 页</span>
+                <input type="number" id="jumpInput" min="1" placeholder="跳转到页">
+                <button id="nextBtn">▶</button>
+            </div>
+            <div class="toolbar-right">
+                <button id="zoomOutBtn">−</button>
+                <span id="zoomLevel">100%</span>
+                <button id="zoomInBtn">+</button>
+                <button id="fitWidthBtn">适应宽度</button>
+            </div>
+        </div>
+        
+        <div class="main-container">
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">页面缩略图</div>
+                <div class="thumbnail-container" id="thumbnailContainer"></div>
+            </div>
+            
+            <div class="content-area" id="contentArea">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <div class="drop-icon">📄</div>
+                        <div class="drop-text">拖拽PDF文件到此处</div>
+                        <div class="drop-hint">或点击上方"打开PDF"按钮</div>
+                    </div>
+                </div>
+                <div class="canvas-container" id="canvasContainer" style="display: none;">
+                    <canvas id="pdfCanvas"></canvas>
+                    <div class="selection-layer" id="selectionLayer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="pdf-parser.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
